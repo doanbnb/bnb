@@ -323,6 +323,9 @@
     line-height:1.5;
   }
   a.tree-leaf:active{background:#f3efe7;}
+  .tree-leaf.cta{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--gold);border-color:var(--gold);border-left-color:var(--c, var(--plate-default));color:var(--c, var(--plate-default));font-weight:800;box-shadow:0 4px 12px rgba(212,175,114,.35);word-break:keep-all;}
+  .tree-leaf.cta .cta-go{flex:none;font-size:12px;font-weight:800;line-height:1;padding:6px 10px;border-radius:999px;background:var(--c, var(--plate-default));color:var(--gold);}
+  a.tree-leaf.cta:active{background:#c9a362;}
   .tree-leaf .vurl{font-weight:500;font-size:12.5px;color:var(--c, var(--plate-default));}
 
   /* ---- admin modal ---- */
@@ -698,6 +701,17 @@ if(window.matchMedia&&matchMedia('(max-width:767px)').matches){document.document
       "color": ""
     },
     {
+      "name": "The H 디에이치 비아트",
+      "col": 2,
+      "items": [
+        {
+          "title": "디에이치 비아트",
+          "url": "https://youtu.be/N1jEp-xlS44"
+        }
+      ],
+      "color": "#17171B"
+    },
+    {
       "name": "도안리버파크 1·2·3·5단지",
       "col": 2,
       "items": [],
@@ -836,17 +850,6 @@ if(window.matchMedia&&matchMedia('(max-width:767px)').matches){document.document
       "color": "#0F4E55"
     },
     {
-      "name": "The H 디에이치 비아트",
-      "col": 2,
-      "items": [
-        {
-          "title": "디에이치 비아트",
-          "url": "https://youtu.be/N1jEp-xlS44"
-        }
-      ],
-      "color": "#17171B"
-    },
-    {
       "name": "유성하늘채 하이에르",
       "col": 2,
       "items": [
@@ -961,6 +964,11 @@ if(window.matchMedia&&matchMedia('(max-width:767px)').matches){document.document
     return items.map(function(it){
       var title = esc(it.title);
       // 화면에는 제목만 표시 (주소는 숨김)
+      // '관심고객' 링크는 신청 버튼처럼 강조
+      if(/관심고객/.test(it.title || '')){
+        return '<li><a class="tree-leaf cta" href="'+safeUrl(it.url)+'" target="_blank" rel="noopener" title="'+esc(it.url)+'">' +
+          '<span>'+title+'</span><span class="cta-go">신청하기 ›</span></a></li>';
+      }
       return '<li><a class="tree-leaf" href="'+safeUrl(it.url)+'" target="_blank" rel="noopener" title="'+esc(it.url)+'">' +
         (title || '바로 보기')+'</a></li>';
     }).join('');
