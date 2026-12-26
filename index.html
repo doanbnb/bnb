@@ -261,6 +261,9 @@
     line-height:1.45;
   }
   .nm{display:flex;align-items:center;gap:8px;min-width:0;}
+  /* 블로그는 단지가 늘 펼쳐져 있으므로 개수 표시 생략(이름이 한 줄에 들어가도록) */
+  .tree-blog > li > details > .complex-node .count{display:none;}
+  .nm-sub{font-size:.74em;font-weight:600;opacity:.8;margin-left:2px;white-space:nowrap;letter-spacing:-.3px;}
   .nm::before{
     content:"";
     flex:none;
@@ -614,7 +617,7 @@ if(window.matchMedia&&matchMedia('(max-width:767px)').matches){document.document
   },
   "blogs": [
     {
-      "name": "The H 디에이치 비아트",
+      "name": "The H 디에이치 비아트(장대B구역)",
       "items": [
         {
           "title": "단지 상세 정보",
@@ -701,7 +704,7 @@ if(window.matchMedia&&matchMedia('(max-width:767px)').matches){document.document
       "color": ""
     },
     {
-      "name": "The H 디에이치 비아트",
+      "name": "The H 디에이치 비아트(장대B구역)",
       "col": 2,
       "items": [
         {
@@ -896,7 +899,7 @@ if(window.matchMedia&&matchMedia('(max-width:767px)').matches){document.document
   }
 
   // 예전 이름 → 띄어쓰기·가운데점 반영한 새 이름 (미리보기 자료 호환)
-  var RENAMED = {'도안리버파크1,2단지':'도안리버파크 1·2단지','도안리버파크3,5단지':'도안리버파크 3·5단지','도안리버파크 1,2,3,5단지':'도안리버파크 1·2·3·5단지','도안푸르지오디아델':'도안푸르지오 디아델','도안자이센텀리체':'도안자이 센텀리체','The H 장대B지구':'The H 디에이치 비아트','The H (장대B지구)':'The H 디에이치 비아트','유성하늘채하이에르':'유성하늘채 하이에르','둔산해링턴플레이스':'둔산해링턴 플레이스','출입구,편의시설':'출입구·편의시설','원거리,근거리 뷰':'원거리·근거리 뷰'};
+  var RENAMED = {'도안리버파크1,2단지':'도안리버파크 1·2단지','도안리버파크3,5단지':'도안리버파크 3·5단지','도안리버파크 1,2,3,5단지':'도안리버파크 1·2·3·5단지','도안푸르지오디아델':'도안푸르지오 디아델','도안자이센텀리체':'도안자이 센텀리체','The H 장대B지구':'The H 디에이치 비아트(장대B구역)','The H (장대B지구)':'The H 디에이치 비아트(장대B구역)','The H 디에이치 비아트':'The H 디에이치 비아트(장대B구역)','유성하늘채하이에르':'유성하늘채 하이에르','둔산해링턴플레이스':'둔산해링턴 플레이스','출입구,편의시설':'출입구·편의시설','원거리,근거리 뷰':'원거리·근거리 뷰'};
 
   function normalize(d){
     d.links = d.links || {};
@@ -983,11 +986,18 @@ if(window.matchMedia&&matchMedia('(max-width:767px)').matches){document.document
       '<ul class="tree-children">'+leavesHtml(s.items)+'</ul></details></li>';
   }
 
+  // 이름 끝의 괄호(예: (장대B구역))는 작은 글씨로 붙여 한 줄에 들어가게
+  function nameHtml(n){
+    var t = esc(n);
+    var m = t.match(/^(.*\S)\s*(\([^()]*\))$/);
+    return m ? '<span class="nm-t">'+m[1]+'<small class="nm-sub">'+m[2]+'</small></span>' : t;
+  }
+
   function renderTree(kind, col){
     var k = KINDS[kind];
     var nodes = data[kind].filter(function(g){ return g.col === col; }).map(function(g){
       var p = plateAttrs(g);
-      var name = '<span class="nm">'+(esc(g.name) || '(이름 없음)')+'</span>';
+      var name = '<span class="nm">'+(nameHtml(g.name) || '(이름 없음)')+'</span>';
       if(!g.items.length && !g.subs.length){
         return '<li'+p.style+'><div class="complex-node empty">'+name+'<span class="empty-tag">'+k.empty+'</span></div></li>';
       }
